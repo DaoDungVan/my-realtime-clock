@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Đồng hồ thời gian thực
 
-## Getting Started
+Đồng hồ điện tử realtime nhiều múi giờ, viết bằng Next.js (App Router) + TypeScript. Hiệu ứng flip-digit, nền gradient động, glassmorphism, dark/light mode, và bảng giờ thế giới cập nhật trực tiếp.
 
-First, run the development server:
+Đây là bản viết lại/nâng cấp từ [`realtime.html`](../realtime.html) gốc — giờ dùng `Intl.DateTimeFormat` với timezone IANA thật (thay vì cộng offset thủ công như bản cũ), nên không còn sai lệch giờ mùa hè (DST).
+
+## Chạy thử ở máy
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cấu trúc chính
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/timezones.ts` — danh sách quốc gia/múi giờ hiển thị
+- `src/lib/formatTime.ts` — format giờ/ngày theo timezone bằng `Intl`
+- `src/lib/useClock.ts` — hook tick mỗi giây, đồng bộ theo mốc giây thật
+- `src/components/` — `ClockCard` (đồng hồ chính), `FlipDigits` (hiệu ứng số nhảy), `WorldClocks` (lưới giờ thế giới), `Background` (nền gradient/sao), `ThemeToggle`
 
-## Learn More
+Muốn đổi/thêm quốc gia: sửa mảng `TIMEZONES` trong `src/lib/timezones.ts`, dùng tên timezone chuẩn IANA (ví dụ `Europe/Paris`, `Asia/Seoul`...).
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy lên Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cách nhanh nhất:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Đẩy thư mục `clock-app` lên một repo GitHub/GitLab.
+2. Vào [vercel.com/new](https://vercel.com/new), import repo đó.
+3. Vercel tự nhận diện Next.js, không cần cấu hình gì thêm — bấm **Deploy**.
 
-## Deploy on Vercel
+Hoặc deploy thẳng bằng CLI, không cần tạo repo:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install -g vercel
+vercel        # deploy bản preview
+vercel --prod # deploy bản production
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Build production
+
+```bash
+npm run build
+npm start
+```

@@ -1,0 +1,105 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at top, var(--bg-deep-2), var(--bg-deep));
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.blobA {
+  width: 42vw;
+  height: 42vw;
+  top: -10%;
+  left: -10%;
+  background: var(--accent);
+  animation: floatA 22s ease-in-out infinite;
+}
+
+.blobB {
+  width: 36vw;
+  height: 36vw;
+  bottom: -12%;
+  right: -8%;
+  background: var(--accent-2);
+  animation: floatB 26s ease-in-out infinite;
+}
+
+.blobC {
+  width: 28vw;
+  height: 28vw;
+  top: 40%;
+  left: 60%;
+  background: #ff59c8;
+  opacity: 0.32;
+  animation: floatC 30s ease-in-out infinite;
+}
+
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(6vw, 8vh) scale(1.15);
+  }
+}
+
+@keyframes floatB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-5vw, -6vh) scale(1.1);
+  }
+}
+
+@keyframes floatC {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4vw, 5vh) scale(0.9);
+  }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+[data-theme="light"] .stars {
+  display: none;
+}
+
+[data-theme="light"] .blob {
+  opacity: 0.22;
+  filter: blur(100px);
+}

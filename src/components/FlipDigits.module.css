@@ -1,0 +1,55 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  font-family: var(--font-orbitron), monospace;
+  font-variant-numeric: tabular-nums;
+  perspective: 500px;
+}
+
+.digit {
+  display: inline-block;
+  min-width: 0.62em;
+  text-align: center;
+  transform-origin: 50% 50%;
+  animation: flipIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-shadow: 0 0 24px var(--glow), 0 0 54px var(--glow-soft);
+}
+
+@keyframes flipIn {
+  0% {
+    transform: rotateX(-100deg) translateY(-6%);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  55% {
+    transform: rotateX(14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.colon {
+  display: inline-block;
+  width: 0.3em;
+  text-align: center;
+  opacity: 0.85;
+  animation: blink 1s steps(1) infinite;
+  text-shadow: 0 0 20px var(--glow);
+}
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
