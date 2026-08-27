@@ -10,6 +10,7 @@
   --glow: rgba(124, 92, 255, 0.85);
   --glow-soft: rgba(34, 211, 238, 0.45);
   --shadow: 0 20px 60px rgba(5, 4, 20, 0.55);
+  --surface-solid: rgba(17, 14, 38, 0.98);
 }
 
 [data-theme="light"] {
@@ -24,6 +25,7 @@
   --glow: rgba(109, 75, 255, 0.55);
   --glow-soft: rgba(8, 145, 178, 0.3);
   --shadow: 0 20px 50px rgba(90, 80, 160, 0.18);
+  --surface-solid: rgba(255, 255, 255, 0.98);
 }
 
 * {
